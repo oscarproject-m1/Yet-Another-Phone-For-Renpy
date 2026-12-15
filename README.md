@@ -1,5 +1,19 @@
+# Yet another phone for Ren'Py
+
+A simple phone UI/script for Ren'Py, with a focus on ease of use.
+
+## Table of contents
+
+- [Overview](#overview)
+- [Installation](#installation)
+- [Usage](#usage)
+- [License](#license)
+
+## Overview
 
 ![demo](https://nighten.fr/wp-content/uploads/2021/08/demo_phone_renpy.webp)
+
+This is how the scene above is implemented:
 
 ```renpy
 # How this scene is implemented:
@@ -12,11 +26,18 @@ n_nvl e1m2 "We talked about showing off the phone the other day, remember?"
 e_nvl "it's today? {image=emoji/fear.png}"
 ```
 
-# yet another phone for Ren'Py
- a simple phone UI/script for renpy, with a focus on ease of use :)
+- [Download from my website](https://nighten.fr/files/yet_another_phone/)
+- [Browser demo on *itch.io*](https://nighten.itch.io/yet-another-phone-renpy)
 
-## Setup
-1. First thing firstm you need not only the code but also the assets -- feel free to replace or edit them later.
+### Credits
+
+The background is made by [Uncle Mugen](https://lemmasoft.renai.us/forums/viewtopic.php?t=17302). All the other art assets are done by me, **Nighten**, and are free to use in your project if you want (the source files are available).
+
+If you need more help with your project, [you can hire me as a programmer](https://lemmasoft.renai.us/forums/viewtopic.php?f=66&t=61647).
+
+## Installation
+
+1. You need not only the code but also the assets. Feel free to replace or edit them later.
 Copy into your game/ folder:
    - `PhoneTexting.rpy`
    - `images/phone_background.png`, `phone_foreground.png`, `phone_send_frame.png`, `phone_received_frame.png`, `phone_send_icon.png`, `phone_received_icon.png`
@@ -42,30 +63,39 @@ screen nvl(dialogue, items=None):
 define n_nvl = Character("Nighten", kind=nvl, callback=Phone_SendSound) #Send sounds for the MC, receive sound for the other characters
 define e_nvl = Character("Eileen", kind=nvl, callback=Phone_ReceiveSound)
 ```
+
+## Usage
+
 - Emojis and pictures: use an `{image=...}` tag, sized for the phone screen. Look at the sample conversation to see how to use it.
 - To get the regular NVL screen back, set `nvl_mode` to anything else (e.g. "classic").
 
-## FAQ
+### My MC's messages show on the wrong side / I use a player-entered name
 
-**My MC's messages show on the wrong side / I use a player-entered name**
-`MC_Name` must match the displayed name. It can be a list, and you can use a variable like `[player_name]` (renpy takes care of substituting):
+`MC_Name` must match the displayed name. It can be a list, and you can use a variable like `[player_name]` (Ren'Py takes care of substituting):
+
 ```renpy
 default MC_Name = ["[player_name]", "Nighten"]
 ```
+
 Or mark any character as the MC: `Character("[player_name]", kind=nvl, who_style="phone_mc")`.
 
-**Dialogue appears in the normal textbox, not the phone**
-The character probably isn't an NVL character. Add `kind=nvl`
+### Dialogue appears in the normal textbox, not the phone
 
-**The phone disappears :(**
-Expected: the phone is the NVL screen, so it hides while a normal (ADV) character speaks. It comes back, with its history, on the next NVL line.
+The character probably isn't an NVL character. Add `kind=nvl`.
 
-**Text is invisible or uses the wrong font**
-Your game's default text style is leaking in (like white text on a white bubble for example). Set the phone styles explicitly (-> see next question)
+### The phone disappears
 
-**How do I change fonts, colours, bubble width or background?**
-We have predefined style you can edit to your need: `phone_narrator_text`, `phone_name_text`, `phone_mc_text`, `phone_other_text`. 
+This is expected: the phone is the NVL screen, so it hides while a normal (ADV) character speaks. It comes back, with its history, on the next NVL line.
+
+### Text is invisible or uses the wrong font
+
+Your game's default text style is leaking in (for example, white text on a white bubble). Set the phone styles explicitly (see the next question).
+
+### How do I change fonts, colours, bubble width or background?
+
+There are predefined styles you can edit to your needs: `phone_narrator_text`, `phone_name_text`, `phone_mc_text`, `phone_other_text`.
 Bubble styles: `phone_mc_bubble`, `phone_other_bubble`.
+
 ```renpy
 style phone_mc_text:
     font "myfont.ttf"
@@ -75,34 +105,34 @@ style phone_other_bubble:
     padding (20, 20)
     xsize 400
 ```
-The phone itself is `phone_background.png` / `phone_foreground.png`: replace the images if you need to!
 
-**Per-character avatars?**
-You can configure this with the `phone_icons` variable; the key is the character displayed name. If the character is not in this variable it uses the default icon:
+The phone itself is `phone_background.png` / `phone_foreground.png`: replace the images if you need to.
+
+### Per-character avatars
+
+You can configure this with the `phone_icons` variable; the key is the character's displayed name. If the character is not in this variable, the default icon is used:
+
 ```renpy
 define phone_icons = {"Eileen": "eileen_icon.png"}
 ```
 
-**Choices inside the phone?**
+### Choices inside the phone
+
 Use `menu (nvl=True):`. If you use a plain `menu:` it will show the normal overlay choice. Style the buttons with `phone_choice_button` / `phone_choice_text`.
 
-**How do I clear messages / have separate conversations?**
-`nvl clear` empties the phone. For a separate history per contact you can hack it this way, but I don't generally recommend:
+### How do I clear messages / have separate conversations?
+
+`nvl clear` empties the phone. For a separate history per contact you can hack it this way, but I don't generally recommend it:
+
 ```renpy
 default phone_threads = {}
 init python:
     def phone_open(name):
         store.nvl_list = store.phone_threads.setdefault(name, [])
 ```
+
 Call `$ phone_open("Eileen")` before that conversation; call it again after any `nvl clear`.
 
-[Mirror download on my website](https://nighten.fr/files/yet_another_phone/)
+## License
 
-[Browser demo on *itch.io*](https://nighten.itch.io/yet-another-phone-renpy)
-
-## Credits:
-The background is made by [Uncle Mugen](https://lemmasoft.renai.us/forums/viewtopic.php?t=17302). All the other art assets are done by me, **Nighten**, and free to use in your project if you want (the sources file are available).
-
-And if you need more help for your project, [you can hire me as a programmer!](https://lemmasoft.renai.us/forums/viewtopic.php?f=66&t=61647) :) ✨
-
-Have a nice day!
+MIT. See [LICENSE](LICENSE).
